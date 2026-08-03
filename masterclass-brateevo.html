@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Бесплатный мастер-класс в Братеево — открытие зала самбо и дзюдо</title>
+<style>
+  @font-face{font-family:'Bebas';src:url('fonts/BebasNeueCyrillic-HF1u8U5v.woff') format('woff');font-display:swap}
+  @font-face{font-family:'Mont';src:url('fonts/Montserrat-Medium-BX6FwSbU.woff') format('woff');font-weight:500;font-display:swap}
+  @font-face{font-family:'Mont';src:url('fonts/Montserrat-Bold-CIaoes-R.woff') format('woff');font-weight:700;font-display:swap}
+  @font-face{font-family:'Mont';src:url('fonts/Montserrat-ExtraBold-DbdL5jIu.woff') format('woff');font-weight:800;font-display:swap}
+  :root{
+    --navy:#0f1b3d; --navy2:#16264f; --red:#ff2d20; --red2:#e23048;
+    --gold:#ffb020; --ink:#12203c; --mut:#7c88a3; --line:#e7ebf3; --soft:#f4f7fc;
+    --bebas:'Bebas','Impact',sans-serif; --mont:'Mont','Segoe UI',Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  body{font-family:var(--mont);color:var(--ink);background:#0a1330;min-height:100vh;
+    display:flex;align-items:center;justify-content:center;padding:0}
+  .wrap{width:100%;max-width:460px;min-height:100vh;background:#fff;display:flex;flex-direction:column;
+    box-shadow:0 0 80px rgba(0,0,0,.5)}
+  @media(min-width:480px){body{padding:20px}.wrap{min-height:auto;border-radius:20px;overflow:hidden}}
+
+  h1,h2,.q,.bebas{font-family:var(--bebas);font-weight:400;text-transform:uppercase;letter-spacing:.6px;line-height:.94}
+
+  /* progress */
+  .top{background:var(--navy);padding:14px 20px 13px;color:#fff}
+  .brand{display:flex;align-items:center;gap:9px;font-family:var(--bebas);font-size:19px;letter-spacing:1px}
+  .brand .badge{font-family:var(--mont);background:var(--red);border-radius:6px;padding:3px 8px;font-size:10px;font-weight:800;letter-spacing:.5px}
+  .bar{height:5px;background:rgba(255,255,255,.16);border-radius:6px;margin-top:11px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--gold));border-radius:6px;transition:width .4s cubic-bezier(.4,0,.2,1)}
+  .stepno{font-size:10.5px;color:#9db0da;margin-top:7px;letter-spacing:.05em;text-transform:uppercase;font-weight:700}
+
+  /* COVER */
+  .cover{position:relative;color:#fff;flex:1;display:flex;flex-direction:column;justify-content:flex-end;
+    min-height:100vh;background:#0a1330}
+  @media(min-width:480px){.cover{min-height:600px}}
+  .cover .bg{position:absolute;inset:0;background:url('img/teaser-mobile-bg-DB04iRFk.webp') center/cover;background-color:#0a1330}
+  .cover .ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,19,48,.35) 0%,rgba(10,19,48,.1) 30%,rgba(10,19,48,.75) 68%,rgba(10,19,48,.97) 100%)}
+  .cover .cin{position:relative;padding:26px 24px 30px}
+  .kick{display:inline-block;background:var(--red);font-family:var(--mont);font-size:10.5px;font-weight:800;
+    text-transform:uppercase;letter-spacing:.09em;padding:6px 12px;border-radius:20px}
+  .cover h1{font-size:44px;margin:16px 0 0}
+  .cover h1 .gold{color:var(--gold);display:block}
+  .cover .lead{font-family:var(--mont);font-size:14.5px;color:#d5def3;line-height:1.5;margin-top:14px;font-weight:500}
+  .trust{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+  .trust div{font-family:var(--mont);font-size:11px;color:#e4ebfa;background:rgba(255,255,255,.1);
+    border:1px solid rgba(255,255,255,.16);padding:7px 11px;border-radius:20px;font-weight:600;backdrop-filter:blur(4px)}
+
+  /* QUESTION BODY */
+  .body{padding:26px 22px 30px;flex:1}
+  .q{font-size:30px;color:var(--navy)}
+  .qsub{font-size:13.5px;color:var(--mut);margin-top:9px;line-height:1.45;font-weight:500}
+  .opts{display:flex;flex-direction:column;gap:10px;margin-top:22px}
+  .opt{display:flex;align-items:center;gap:13px;border:1.5px solid var(--line);border-radius:15px;
+    padding:14px 15px;cursor:pointer;transition:.15s;background:#fff;text-align:left;font:inherit;width:100%}
+  .opt:hover{border-color:var(--navy);background:var(--soft)}
+  .opt:active{transform:scale(.985)}
+  .opt .em{width:42px;height:42px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-size:21px;flex:none}
+  .opt:hover .em{background:#fff}
+  .opt .tx b{display:block;font-size:15.5px;font-weight:700;color:var(--ink)}
+  .opt .tx span{font-size:12px;color:var(--mut);font-weight:500}
+  .opt .go{margin-left:auto;color:#cfd6e5;font-size:24px;font-family:var(--bebas);transition:.15s}
+  .opt:hover .go{color:var(--red);transform:translateX(3px)}
+
+  .btn{display:block;width:100%;background:var(--red);color:#fff;border:none;font-family:var(--bebas);
+    font-size:23px;letter-spacing:.8px;text-transform:uppercase;padding:16px;border-radius:14px;cursor:pointer;
+    margin-top:22px;transition:.15s;box-shadow:0 10px 26px rgba(255,45,32,.36)}
+  .btn:hover{background:var(--red2)} .btn:active{transform:translateY(1px)}
+
+  /* FORM */
+  .field{margin-top:14px}
+  .field label{font-size:12.5px;font-weight:700;color:var(--ink);display:block;margin-bottom:6px}
+  .field input{width:100%;border:1.5px solid var(--line);border-radius:13px;padding:15px;font:inherit;font-size:16px;font-weight:500;outline:none;transition:.15s}
+  .field input:focus{border-color:var(--navy)}
+  .offer{background:linear-gradient(135deg,#0f1b3d,#1c3268);border-radius:15px;padding:18px 18px;margin-top:20px;color:#fff;position:relative;overflow:hidden}
+  .offer::after{content:'🥋';position:absolute;right:-8px;bottom:-14px;font-size:80px;opacity:.12}
+  .offer .big{font-family:var(--bebas);font-size:27px;color:var(--gold);letter-spacing:.5px}
+  .offer p{font-family:var(--mont);font-size:12.5px;color:#cfdaf5;margin-top:5px;line-height:1.4;position:relative}
+  .fine{font-size:10.5px;color:var(--mut);text-align:center;margin-top:14px;line-height:1.4}
+
+  /* THANKS */
+  .thanks{text-align:center;padding:56px 26px;flex:1;display:flex;flex-direction:column;justify-content:center}
+  .thanks .ok{width:84px;height:84px;border-radius:50%;background:#e9f8ef;display:grid;place-items:center;margin:0 auto 20px;font-size:42px}
+  .thanks h2{font-size:34px;color:var(--navy)}
+  .thanks p{font-size:14.5px;color:var(--mut);margin-top:12px;line-height:1.55;font-weight:500}
+
+  .hidden{display:none!important}
+  .back{background:none;border:none;color:var(--mut);font-family:var(--mont);font-size:13px;font-weight:600;cursor:pointer;margin-top:12px;padding:6px 0;width:100%}
+  .back:hover{color:var(--navy)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- progress -->
+  <div class="top hidden" id="top">
+    <div class="brand">АКАДЕМИЯ ЧЕМПИОНОВ <span class="badge">САМБО · ДЗЮДО</span></div>
+    <div class="bar"><i id="barfill"></i></div>
+    <div class="stepno" id="stepno">Шаг 1 из 4</div>
+  </div>
+
+  <!-- COVER -->
+  <div id="screen-cover" class="cover">
+    <div class="bg"></div><div class="ov"></div>
+    <div class="cin">
+      <span class="kick">Открытие зала · 30–31 августа</span>
+      <h1>Мастер-класс<br>в Братеево<span class="gold">бесплатно · самбо и дзюдо</span></h1>
+      <div class="lead">Открываем новый зал в Братеево (Борисовские пруды, 26, м. Борисово)! Приходите на мастер-класс: ребёнок попробует сам, познакомится с тренером, а вы — с залом. Дети 4–12 лет. Запишитесь за 30 секунд.</div>
+      <div class="trust">
+        <div>📍 м. Борисово</div>
+        <div>🎁 подарок новичку</div>
+        <div>📝 запись в группу на месте</div>
+      </div>
+      <button class="btn" onclick="start()">Записаться на мастер-класс</button>
+    </div>
+  </div>
+
+  <!-- QUESTIONS -->
+  <div id="screen-q" class="body hidden">
+    <div id="qcontent"></div>
+    <button class="back hidden" id="backbtn" onclick="prev()">← назад</button>
+  </div>
+
+  <!-- FORM -->
+  <div id="screen-form" class="body hidden">
+    <div class="q">Куда прислать<br>подтверждение?</div>
+    <div class="qsub">Перезвоним, подтвердим удобное время и ответим на вопросы. Без спама.</div>
+    <div class="offer">
+      <div class="big">🎁 Бесплатный мастер-класс</div>
+      <p>+ подарок новичку и запись в группу прямо на открытии со скидкой 10%. Мест на мастер-классе ограничено.</p>
+    </div>
+    <div class="field"><label>Имя родителя</label><input id="f-name" type="text" placeholder="Как к вам обращаться" autocomplete="name"></div>
+    <div class="field"><label>Телефон</label><input id="f-phone" type="tel" inputmode="tel" placeholder="+7 (___) ___-__-__" autocomplete="tel"></div>
+    <input id="f-website" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0" aria-hidden="true">
+    <button class="btn" id="submitbtn" onclick="submitForm()">Записаться бесплатно</button>
+    <button class="back" onclick="prev()">← назад</button>
+    <div class="fine">Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</div>
+  </div>
+
+  <!-- THANKS -->
+  <div id="screen-thanks" class="hidden">
+    <div class="thanks">
+      <div class="ok">✅</div>
+      <h2>Заявка принята!</h2>
+      <p id="thankstext">Мы перезвоним в ближайшее время и подтвердим дату и время мастер-класса на открытии. До встречи в зале! 🥋</p>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const STEPS = [
+  { key:'age', q:'Сколько лет<br>ребёнку?', sub:'Подберём группу по возрасту.',
+    opts:[
+      {em:'🧒', b:'4–6 лет', s:'младшая группа', v:'4-6'},
+      {em:'👦', b:'7–11 лет', s:'основная группа', v:'7-11'},
+      {em:'🧑', b:'12 лет и старше', s:'старшая группа', v:'12+'},
+    ]},
+  { key:'goal', q:'Что для вас<br>важнее всего?', sub:'Тренер сделает на этом акцент.',
+    opts:[
+      {em:'🛡️', b:'Умение постоять за себя', s:'уверенность в любой ситуации', v:'уверенность'},
+      {em:'🎯', b:'Дисциплина и характер', s:'усидчивость, воля', v:'дисциплина'},
+      {em:'💪', b:'Спортивная форма', s:'сила, ловкость, здоровье', v:'форма'},
+      {em:'🏆', b:'Спортивные результаты', s:'соревнования, разряды', v:'спорт'},
+    ]},
+];
+
+let step = 0; const answers = {};
+const $ = id => document.getElementById(id);
+
+function start(){ $('screen-cover').classList.add('hidden'); $('top').classList.remove('hidden');
+  $('screen-q').classList.remove('hidden'); step=0; render(); window.scrollTo(0,0); }
+
+function render(){
+  const s = STEPS[step]; const total = STEPS.length + 1;
+  $('barfill').style.width = (step/total)*100 + '%';
+  $('stepno').textContent = 'Шаг ' + (step+1) + ' из ' + total;
+  let html = '<div class="q">'+s.q+'</div><div class="qsub">'+s.sub+'</div><div class="opts">';
+  s.opts.forEach(o=>{ html += '<button class="opt" onclick="choose(\''+s.key+'\',\''+o.v+'\')">'+
+    '<span class="em">'+o.em+'</span><span class="tx"><b>'+o.b+'</b>'+(o.s?'<span>'+o.s+'</span>':'')+
+    '</span><span class="go">›</span></button>'; });
+  html += '</div>'; $('qcontent').innerHTML = html;
+  $('backbtn').classList.toggle('hidden', step===0);
+}
+function choose(key,val){ answers[key]=val; if(step < STEPS.length-1){ step++; render(); window.scrollTo(0,0);} else { toForm(); } }
+function prev(){
+  if(!$('screen-form').classList.contains('hidden')){
+    $('screen-form').classList.add('hidden'); $('screen-q').classList.remove('hidden');
+    step = STEPS.length-1; render(); return; }
+  if(step>0){ step--; render(); }
+}
+function toForm(){
+  $('screen-q').classList.add('hidden'); $('screen-form').classList.remove('hidden');
+  const total = STEPS.length+1; $('barfill').style.width = (STEPS.length/total)*100 + '%';
+  $('stepno').textContent = 'Шаг '+total+' из '+total; window.scrollTo(0,0);
+}
+function submitForm(){
+  const name = $('f-name').value.trim();
+  const phone = $('f-phone').value.trim();
+  if(!name){ alert('Напишите, как к вам обращаться'); return; }
+  if(phone.replace(/\D/g,'').length < 11){ alert('Проверьте номер телефона'); return; }
+  const lead = { name, phone, website:($('f-website')?$('f-website').value:''), zal:'Братеево', event:'Мастер-класс 30–31 августа', ...answers, utm: Object.fromEntries(new URLSearchParams(location.search)) };
+  sendLead(lead);
+}
+const LEAD_ENDPOINT = 'https://achpuls.ru/api/lp_lead';
+async function sendLead(lead){
+  const b = $('submitbtn'); if(b){ b.disabled = true; b.textContent = 'Отправляем…'; }
+  try{
+    await fetch(LEAD_ENDPOINT, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(lead)});
+  }catch(e){}
+  $('barfill').style.width='100%'; $('top').classList.add('hidden');
+  $('screen-form').classList.add('hidden'); $('screen-thanks').classList.remove('hidden'); window.scrollTo(0,0);
+}
+document.addEventListener('input', e=>{
+  if(e.target.id==='f-phone'){
+    let d = e.target.value.replace(/\D/g,'').slice(0,11);
+    if(d && d[0]==='8') d='7'+d.slice(1);
+    if(d && d[0]!=='7') d='7'+d;
+    let out='+7';
+    if(d.length>1) out+=' ('+d.slice(1,4);
+    if(d.length>=4) out+=') '+d.slice(4,7);
+    if(d.length>=7) out+='-'+d.slice(7,9);
+    if(d.length>=9) out+='-'+d.slice(9,11);
+    e.target.value=out;
+  }
+});
+</script>
+</body>
+</html>
