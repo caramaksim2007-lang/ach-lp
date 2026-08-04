@@ -89,6 +89,16 @@
   .back{background:none;border:none;color:var(--mut);font-family:var(--mont);font-size:13px;font-weight:600;cursor:pointer;margin-top:12px;padding:6px 0;width:100%}
   .back:hover{color:var(--navy)}
 </style>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+  (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+  m[i].l=1*new Date();
+  for (var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}
+  k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+  (window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");
+  ym(94571162,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true});
+</script>
+<!-- /Yandex.Metrika counter -->
 </head>
 <body>
 <div class="wrap">
@@ -221,6 +231,7 @@ async function sendLead(lead){
   try{
     await fetch(LEAD_ENDPOINT, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(lead)});
   }catch(e){ /* сеть могла моргнуть — заявку всё равно подтверждаем, дубль не страшен */ }
+  try{ if(window.ym) ym(94571162,'reachGoal','zayavka'); }catch(e){}
   $('barfill').style.width='100%'; $('top').classList.add('hidden');
   $('screen-form').classList.add('hidden'); $('screen-thanks').classList.remove('hidden'); window.scrollTo(0,0);
 }
