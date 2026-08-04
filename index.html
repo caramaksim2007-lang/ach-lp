@@ -227,11 +227,9 @@ function submitForm(){
 }
 const LEAD_ENDPOINT = 'https://achpuls.ru/api/lp_lead';
 async function sendLead(lead){
-  const b = $('submitbtn'); if(b){ b.disabled = true; b.textContent = 'Отправляем…'; }
-  try{
-    await fetch(LEAD_ENDPOINT, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(lead)});
-  }catch(e){ /* сеть могла моргнуть — заявку всё равно подтверждаем, дубль не страшен */ }
+  const b = $('submitbtn'); if(b){ b.disabled = true; }
   try{ if(window.ym) ym(94571162,'reachGoal','zayavka'); }catch(e){}
+  try{ fetch(LEAD_ENDPOINT, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(lead), keepalive:true}); }catch(e){}
   $('barfill').style.width='100%'; $('top').classList.add('hidden');
   $('screen-form').classList.add('hidden'); $('screen-thanks').classList.remove('hidden'); window.scrollTo(0,0);
 }
