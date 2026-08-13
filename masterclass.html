@@ -223,9 +223,13 @@ const LEAD_ENDPOINT = 'https://achpuls.ru/api/lp_lead';
 async function sendLead(lead){
   const b = $('submitbtn'); if(b){ b.disabled = true; }
   try{ if(window.ym) ym(94571162,'reachGoal','zayavka'); }catch(e){}
-  try{ fetch(LEAD_ENDPOINT, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(lead), keepalive:true}); }catch(e){}
   $('barfill').style.width='100%'; $('top').classList.add('hidden');
   $('screen-form').classList.add('hidden'); $('screen-thanks').classList.remove('hidden'); window.scrollTo(0,0);
+  for(var i=0;i<5;i++){
+    try{ var r=await fetch(LEAD_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(lead)});
+      if(r.ok){ var j=await r.json().catch(function(){return{ok:true};}); if(j&&j.ok!==false) return; } }catch(e){}
+    await new Promise(function(res){setTimeout(res,1500*(i+1));});
+  }
 }
 document.addEventListener('input', e=>{
   if(e.target.id==='f-phone'){
